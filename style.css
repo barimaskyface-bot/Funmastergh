@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+/* NAV */
+nav {
+    position: sticky;
+    top: 0;
+    background: #020617;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #facc15;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #facc15;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to right, #020617, #1e293b);
+}
+
+header h1 {
+    color: #facc15;
+    font-size: 3rem;
+}
+
+header button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #facc15;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+section h1 {
+    color: #facc15;
+    margin-bottom: 20px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.games li {
+    list-style: none;
+    background: #020617;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.games li:hover {
+    background: #1e293b;
+    transform: translateY(-4px);
+}
+
+.games li.selected {
+    background: #facc15;
+    color: #020617;
+    font-weight: bold;
+}
+
+.book-btn {
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #facc15;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background: #020617;
+    max-width: 400px;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #facc15;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#selectedGamesText {
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 6px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background: #facc15;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#closeModal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+/* WhatsApp Button */
+#whatsappBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    font-size: 28px;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+}

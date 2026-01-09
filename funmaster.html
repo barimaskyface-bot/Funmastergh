@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FunMasters – Game Rentals</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#f8fafc;
+}
+
+/* NAV */
+nav{
+    position:sticky;
+    top:0;
+    background:#020617;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav h2{color:#facc15;}
+nav ul{list-style:none;display:flex;gap:20px;}
+nav a{color:white;text-decoration:none;}
+nav a:hover{color:#facc15;}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(to right,#020617,#1e293b);
+}
+header h1{color:#facc15;font-size:3rem;}
+header p{margin:20px auto;max-width:600px;}
+header button{
+    padding:12px 30px;
+    background:#facc15;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+    padding:60px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+section h1{color:#facc15;margin-bottom:20px;}
+
+.games{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+.games li{
+    list-style:none;
+    background:#020617;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.games li:hover{background:#1e293b;}
+.games li.selected{
+    background:#facc15;
+    color:#020617;
+    font-weight:bold;
+}
+
+.book-btn{
+    margin-top:20px;
+    padding:12px 30px;
+    background:#facc15;
+    border:none;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+}
+.modal-content{
+    background:#020617;
+    max-width:400px;
+    margin:10% auto;
+    padding:30px;
+    border-radius:12px;
+    position:relative;
+}
+.modal-content h2{
+    color:#facc15;
+    text-align:center;
+    margin-bottom:20px;
+}
+.modal-content input{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:6px;
+}
+.modal-content button{
+    width:100%;
+    padding:12px;
+    background:#facc15;
+    border:none;
+    border-radius:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+#closeModal{
+    position:absolute;
+    top:10px;
+    right:15px;
+    cursor:pointer;
+    font-size:22px;
+}
+
+/* FOOTER */
+footer{
+    background:#020617;
+    text-align:center;
+    padding:20px;
+}
+
+/* WHATSAPP */
+#whatsappBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25d366;
+    color:white;
+    font-size:26px;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>FunMasters</h2>
+    <ul>
+        <li><a href="#outdoor">Outdoor</a></li>
+        <li><a href="#indoor">Indoor</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header>
+    <h1>FunMasters</h1>
+    <p>Games, fun & unforgettable experiences for events of all kinds.</p>
+    <button id="exploreBtn">Explore Games</button>
+</header>
+
+<section id="outdoor">
+<h1>Outdoor Games</h1>
+<ul class="games">
+<li data-game="Sack Race Bags">Sack Race Bags</li>
+<li data-game="Tug of War Rope">Tug of War Rope</li>
+<li data-game="Egg & Spoon Race">Egg & Spoon Race</li>
+<li data-game="Limbo Set">Limbo Set</li>
+<li data-game="Ladder Toss">Ladder Toss</li>
+<li data-game="Hula Hoops">Hula Hoops</li>
+<li data-game="Cup Pong">Cup Pong</li>
+<li data-game="Bouncy Castles">Bouncy Castles</li>
+<li data-game="Trampoline">Trampoline</li>
+<li data-game="Ring Toss">Ring Toss</li>
+<li data-game="Bean Bag Toss">Bean Bag Toss</li>
+<li data-game="Wall Maze">Wall Maze</li>
+<li data-game="Soft Archery">Soft Archery</li>
+<li data-game="Balancing Tower">Balancing Tower</li>
+<li data-game="Mascot">Mascot</li>
+<li data-game="Ball Transfer">Ball Transfer</li>
+<li data-game="Giant Slippers">Giant Slippers</li>
+<li data-game="Hopscotch Mat">Hopscotch Mat</li>
+<li data-game="Volleyball">Volleyball</li>
+<li data-game="Team Bonding Games">Team Bonding Games</li>
+</ul>
+<button class="book-btn">Book Selected Games</button>
+</section>
+
+<section id="indoor">
+<h1>Indoor Games</h1>
+<ul class="games">
+<li data-game="Board Games">Board Games</li>
+<li data-game="Giant XO">Giant XO</li>
+<li data-game="Giant Crossword">Giant Crossword</li>
+<li data-game="Giant Wordsearch">Giant Wordsearch</li>
+<li data-game="Giant Ludo">Giant Ludo</li>
+<li data-game="Giant Snakes & Ladder">Giant Snakes & Ladder</li>
+<li data-game="Pool Table">Pool Table</li>
+<li data-game="Soccer Table">Soccer Table</li>
+<li data-game="Table Tennis">Table Tennis</li>
+<li data-game="Air Hockey">Air Hockey</li>
+<li data-game="Bowling Set">Bowling Set</li>
+<li data-game="Basketball Arcade">Basketball Arcade</li>
+<li data-game="Mini Golf">Mini Golf</li>
+<li data-game="Giant Connect 4">Giant Connect 4</li>
+<li data-game="Giant Jenga">Giant Jenga</li>
+<li data-game="Darts Board">Darts Board</li>
+<li data-game="Sip & Paint">Sip & Paint</li>
+<li data-game="Counters Ball">Counters Ball</li>
+<li data-game="Alikoto">Alikoto</li>
+<li data-game="Kpitinge">Kpitinge</li>
+<li data-game="Football Table">Football Table</li>
+<li data-game="Ball Sorting">Ball Sorting</li>
+</ul>
+<button class="book-btn">Book Selected Games</button>
+</section>
+
+<section id="contact">
+<h1>Contact</h1>
+<p>Call or WhatsApp: <strong>0553334828</strong></p>
+</section>
+
+<footer>
+<p>&copy; 2025 FunMasters</p>
+</footer>
+
+<a href="https://wa.me/233553334828" target="_blank" id="whatsappBtn">💬</a>
+
+<!-- MODAL -->
+<div class="modal" id="bookingModal">
+<div class="modal-content">
+<span id="closeModal">&times;</span>
+<h2>Book Games</h2>
+<p id="selectedGamesText">No games selected</p>
+<form id="bookingForm">
+<input id="name" placeholder="Your Name" required>
+<input id="phone" placeholder="Phone Number" required>
+<input type="date" id="date" required>
+<button type="submit">Send to WhatsApp</button>
+</form>
+</div>
+</div>
+
+<script>
+const modal = document.getElementById("bookingModal");
+const closeModal = document.getElementById("closeModal");
+const selectedGamesText = document.getElementById("selectedGamesText");
+const bookingForm = document.getElementById("bookingForm");
+const nameInput = document.getElementById("name");
+const phoneInput = document.getElementById("phone");
+const dateInput = document.getElementById("date");
+const exploreBtn = document.getElementById("exploreBtn");
+
+let selectedGames = [];
+
+document.querySelectorAll(".games li").forEach(item=>{
+    item.addEventListener("click",()=>{
+        const game = item.dataset.game;
+        item.classList.toggle("selected");
+
+        if(selectedGames.includes(game)){
+            selectedGames = selectedGames.filter(g=>g!==game);
+        }else{
+            selectedGames.push(game);
+        }
+        updateUI();
+    });
+});
+
+document.querySelectorAll(".book-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        if(selectedGames.length===0){
+            alert("Select at least one game.");
+            return;
+        }
+        modal.style.display="block";
+        updateUI();
+    });
+});
+
+closeModal.onclick=()=>modal.style.display="none";
+window.onclick=e=>{ if(e.target===modal) modal.style.display="none"; };
+
+bookingForm.addEventListener("submit",e=>{
+    e.preventDefault();
+    const msg = encodeURIComponent(
+`Hello FunMasters 👋
+Name: ${nameInput.value}
+Phone: ${phoneInput.value}
+Games: ${selectedGames.join(", ")}
+Date: ${dateInput.value}`
+    );
+    window.open(`https://wa.me/233553334828?text=${msg}`,"_blank");
+    resetAll();
+});
+
+function updateUI(){
+    selectedGamesText.textContent =
+        selectedGames.length===0
+        ? "No games selected"
+        : `Selected Games (${selectedGames.length}): ${selectedGames.join(", ")}`;
+}
+
+function resetAll(){
+    bookingForm.reset();
+    modal.style.display="none";
+    selectedGames=[];
+    updateUI();
+    document.querySelectorAll(".games li")
+        .forEach(li=>li.classList.remove("selected"));
+}
+
+exploreBtn.onclick=()=>{
+    document.getElementById("outdoor").scrollIntoView({behavior:"smooth"});
+};
+</script>
+
+</body>
+</html>
